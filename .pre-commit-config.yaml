@@ -1,0 +1,50 @@
+repos:
+  - repo: local
+    hooks:
+      - id: js-format
+        name: Prettier
+        entry: npx --no-install prettier --check
+        language: system
+        types_or: [javascript, json, yaml, markdown]
+        exclude: ^(firmware/|package-lock.json|node-red/package-lock.json)
+      - id: js-lint
+        name: ESLint
+        entry: npx --no-install eslint
+        language: system
+        files: \.(cjs|mjs)$
+      - id: python-lint
+        name: Ruff lint
+        entry: .venv/bin/ruff check
+        language: system
+        types: [python]
+      - id: python-format
+        name: Ruff format
+        entry: .venv/bin/ruff format --check
+        language: system
+        types: [python]
+      - id: cpp-format
+        name: clang-format 18
+        entry: .venv/bin/clang-format --dry-run --Werror
+        language: system
+        types_or: [c++, c]
+      - id: cppcheck
+        name: Cppcheck via PlatformIO
+        entry: node scripts/check-firmware.mjs
+        language: system
+        files: ^firmware/(src|include)/
+        pass_filenames: false
+      - id: yaml-lint
+        name: yamllint
+        entry: .venv/bin/yamllint
+        language: system
+        types: [yaml]
+      - id: markdown-lint
+        name: Markdownlint
+        entry: npx --no-install markdownlint-cli2
+        language: system
+        types: [markdown]
+      - id: secret-patterns
+        name: Local credential guard
+        entry: node scripts/secret-guard.mjs
+        language: system
+        pass_filenames: false
