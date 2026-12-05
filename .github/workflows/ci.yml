@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: { node-version: "24.20.0" }
       - run: git show --format= --check HEAD
+      - run: node scripts/bootstrap.mjs && docker compose config --quiet
+      - run: node scripts/secret-guard.mjs
   secrets:
     runs-on: ubuntu-24.04
     steps:
