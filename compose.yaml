@@ -7,7 +7,7 @@ x-common: &common
 
 services:
   mqtt-init:
-    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    image: eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     entrypoint: ["/bin/sh", "/bootstrap/init.sh"]
     environment:
       MQTT_NODE_RED_PASSWORD: ${MQTT_NODE_RED_PASSWORD:?Run node scripts/bootstrap.mjs}
@@ -24,7 +24,7 @@ services:
     restart: "no"
   mosquitto:
     <<: *common
-    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    image: eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     user: "1883:1883"
     depends_on:
       mqtt-init: { condition: service_completed_successfully }
@@ -153,7 +153,7 @@ services:
   public-bridge:
     <<: *common
     profiles: [wokwi-public]
-    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    image: eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     entrypoint: ["/bin/sh", "/bootstrap/bridge.sh"]
     environment:
       PUBLIC_TOPIC_PREFIX: ${PUBLIC_TOPIC_PREFIX:?}
