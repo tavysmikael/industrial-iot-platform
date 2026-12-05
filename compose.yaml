@@ -1,0 +1,184 @@
+name: industrial-iot
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  mqtt-init:
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    entrypoint: ["/bin/sh", "/bootstrap/init.sh"]
+    environment:
+      MQTT_NODE_RED_PASSWORD: ${MQTT_NODE_RED_PASSWORD:?Run node scripts/bootstrap.mjs}
+      MQTT_SIMULATOR_PASSWORD: ${MQTT_SIMULATOR_PASSWORD:?}
+      MQTT_FIRMWARE_PASSWORD: ${MQTT_FIRMWARE_PASSWORD:?}
+      MQTT_TEST_PASSWORD: ${MQTT_TEST_PASSWORD:?}
+      MQTT_BRIDGE_PASSWORD: ${MQTT_BRIDGE_PASSWORD:?}
+      MQTT_HEALTH_PASSWORD: ${MQTT_HEALTH_PASSWORD:?}
+    volumes:
+      - mqtt-auth:/auth
+      - ./mosquitto/init.sh:/bootstrap/init.sh:ro
+      - ./mosquitto/acl:/bootstrap/acl:ro
+    network_mode: none
+    restart: "no"
+  mosquitto:
+    <<: *common
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    user: "1883:1883"
+    depends_on:
+      mqtt-init: { condition: service_completed_successfully }
+    ports: ["127.0.0.1:1883:1883"]
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-auth:/auth:ro
+      - mqtt-data:/mosquitto/data
+    networks: [edge]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'mosquitto_sub -h 127.0.0.1 -u health -P "$$(cat /auth/health)" -t ''$$SYS/broker/uptime'' -C 1 -W 15 >/dev/null 2>&1',
+        ]
+      interval: 15s
+      timeout: 17s
+      retries: 5
+  influxdb:
+    <<: *common
+    image: influxdb:2.10.1@sha256:94e98bf5a07587c91bac4f6059aa2ddc172cd246bbd296852a30654192a38a03
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_ADMIN_PASSWORD:?}
+      DOCKER_INFLUXDB_INIT_ORG: industrial
+      DOCKER_INFLUXDB_INIT_BUCKET: raw
+      DOCKER_INFLUXDB_INIT_RETENTION: 30d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_ADMIN_TOKEN:?}
+    ports: ["127.0.0.1:8086:8086"]
+    volumes: ["influx-data:/var/lib/influxdb2", "influx-config:/etc/influxdb2"]
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+  influx-init:
+    image: python:3.12.11-slim-bookworm@sha256:519591d6871b7bc437060736b9f7456b8731f1499a57e22e6c285135ae657bf7
+    command: ["python", "/bootstrap/init.py"]
+    environment: { INFLUX_ADMIN_TOKEN: "${INFLUX_ADMIN_TOKEN:?}" }
+    volumes:
+      [
+        "./influxdb:/bootstrap:ro",
+        "influx-write-token:/tokens-write",
+        "influx-read-token:/tokens-read",
+      ]
+    networks: [data]
+    depends_on:
+      influxdb: { condition: service_healthy }
+    restart: "no"
+  node-red:
+    <<: *common
+    image: industrial-iot/node-red:0.1.0
+    build: { context: ., dockerfile: node-red/Dockerfile }
+    environment:
+      FLOWS: /opt/iiot/node-red/flows.json
+      MQTT_NODE_RED_PASSWORD: ${MQTT_NODE_RED_PASSWORD:?}
+      NODE_RED_ADMIN_PASSWORD: ${NODE_RED_ADMIN_PASSWORD:?}
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET:?}
+    ports: ["127.0.0.1:1880:1880"]
+    volumes: ["node-red-data:/data", "influx-write-token:/tokens:ro"]
+    networks: [edge, data]
+    depends_on:
+      mosquitto: { condition: service_healthy }
+      influx-init: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:1880/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 20s
+  simulator:
+    <<: *common
+    image: industrial-iot/simulator:0.1.0
+    build: { context: ., dockerfile: simulator/Dockerfile }
+    environment: { MQTT_SIMULATOR_PASSWORD: "${MQTT_SIMULATOR_PASSWORD:?}" }
+    volumes: ["sim-control:/control"]
+    networks: [edge]
+    depends_on:
+      node-red: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-m", "simulator.health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  grafana:
+    <<: *common
+    image: grafana/grafana:12.3.0@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+    entrypoint:
+      [
+        "/bin/sh",
+        "-c",
+        "export INFLUX_READ_TOKEN=$$(cat /tokens/token); exec /run.sh",
+      ]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_UNIFIED_ALERTING_ENABLED: "true"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - influx-read-token:/tokens:ro
+    networks: [data]
+    depends_on:
+      influx-init: { condition: service_completed_successfully }
+      node-red: { condition: service_healthy }
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget -q -O /dev/null http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 15
+  public-bridge:
+    <<: *common
+    profiles: [wokwi-public]
+    image: eclipse-mosquitto:2.0.22@sha256:81a6193ae693942a3231cd3ac52875b02b7e3a19da671b2fb4b55cc874c5b279
+    entrypoint: ["/bin/sh", "/bootstrap/bridge.sh"]
+    environment:
+      PUBLIC_TOPIC_PREFIX: ${PUBLIC_TOPIC_PREFIX:?}
+      MQTT_BRIDGE_PASSWORD: ${MQTT_BRIDGE_PASSWORD:?}
+    volumes: ["./mosquitto/bridge.sh:/bootstrap/bridge.sh:ro"]
+    networks: [edge, uplink]
+    depends_on:
+      mosquitto: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+networks:
+  edge: {}
+  data: {}
+  uplink: {}
+volumes:
+  mqtt-auth:
+  mqtt-data:
+  influx-data:
+  influx-config:
+  influx-write-token:
+  influx-read-token:
+  node-red-data:
+  sim-control:
+  grafana-data:
