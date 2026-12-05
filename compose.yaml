@@ -79,7 +79,7 @@ services:
     restart: "no"
   node-red:
     <<: *common
-    image: industrial-iot/node-red:0.1.0
+    image: industrial-iot/node-red:1.0.0
     build: { context: ., dockerfile: node-red/Dockerfile }
     environment:
       FLOWS: /opt/iiot/node-red/flows.json
@@ -106,7 +106,7 @@ services:
       start_period: 20s
   simulator:
     <<: *common
-    image: industrial-iot/simulator:0.1.0
+    image: industrial-iot/simulator:1.0.0
     build: { context: ., dockerfile: simulator/Dockerfile }
     environment: { MQTT_SIMULATOR_PASSWORD: "${MQTT_SIMULATOR_PASSWORD:?}" }
     volumes: ["sim-control:/control"]
