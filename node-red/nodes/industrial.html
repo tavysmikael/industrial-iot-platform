@@ -1,0 +1,40 @@
+<script type="text/javascript">
+  RED.nodes.registerType("iiot-engine", {
+    category: "IIoT",
+    color: "#91bec7",
+    defaults: { name: { value: "" } },
+    inputs: 0,
+    outputs: 1,
+    icon: "bridge.svg",
+    label: function () {
+      return this.name || "Validated telemetry + alarms";
+    },
+  });
+  RED.nodes.registerType("iiot-notifications", {
+    category: "IIoT",
+    color: "#91bec7",
+    defaults: { name: { value: "" } },
+    inputs: 0,
+    outputs: 0,
+    icon: "alert.svg",
+    label: function () {
+      return this.name || "Local notification sink";
+    },
+  });
+</script>
+<script type="text/html" data-template-name="iiot-engine">
+  <p>
+    Versioned rules: /opt/iiot/config/rules.json. Durable state and outbox:
+    /data/iiot-state.json.
+  </p>
+</script>
+<script type="text/html" data-help-name="iiot-engine">
+  <p>
+    Consumes registered MQTT telemetry/status, validates JSON Schema, runs the
+    pure reducer and watchdog, then writes an on-disk outbox to InfluxDB.
+    Rejects invalid messages to quarantine.
+  </p>
+</script>
+<script type="text/html" data-template-name="iiot-notifications">
+  <p>POST /notifications receives local Grafana webhooks.</p>
+</script>

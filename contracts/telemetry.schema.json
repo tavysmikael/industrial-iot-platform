@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/tavysmikael/industrial-iot-platform/telemetry-v1",
+  "title": "Factory telemetry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "device_id",
+    "ts",
+    "seq",
+    "temperature_c",
+    "vibration_rms_g",
+    "uptime_s"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "device_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$" },
+    "ts": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "seq": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "temperature_c": { "type": "number", "minimum": -55, "maximum": 125 },
+    "vibration_rms_g": { "type": "number", "minimum": 0, "maximum": 32 },
+    "uptime_s": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+  }
+}

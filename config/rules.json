@@ -1,0 +1,14 @@
+{
+  "temperature_c": { "warning": 70, "critical": 85, "hysteresis": 3 },
+  "vibration_rms_g": { "warning": 0.5, "critical": 1, "hysteresis": 0.05 },
+  "consecutive": 3,
+  "watchdog_ms": 10000,
+  "max_clock_skew_ms": 300000,
+  "devices": [
+    "demo/line1/machine-01",
+    "demo/line1/machine-02",
+    "demo/line1/machine-03",
+    "demo/line1/esp32-01",
+    "demo/line1/e2e-01"
+  ]
+}

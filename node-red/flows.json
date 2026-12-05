@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pipeline",
+    "type": "tab",
+    "label": "01 · MQTT / Validation / Alarms",
+    "info": "Versioned custom node delegates to pure core.cjs; state is owned only by Node-RED."
+  },
+  {
+    "id": "engine",
+    "type": "iiot-engine",
+    "z": "pipeline",
+    "name": "Schema → sequence → rules → durable Influx outbox",
+    "x": 340,
+    "y": 120,
+    "wires": [["activity"]]
+  },
+  {
+    "id": "activity",
+    "type": "debug",
+    "z": "pipeline",
+    "name": "Activity (metadata only)",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "x": 800,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "notifications",
+    "type": "tab",
+    "label": "02 · Grafana Notifications",
+    "info": "Demonstration-only internal webhook. External email/Slack requires operator configuration."
+  },
+  {
+    "id": "receiver",
+    "type": "iiot-notifications",
+    "z": "notifications",
+    "x": 300,
+    "y": 100,
+    "wires": []
+  }
+]
