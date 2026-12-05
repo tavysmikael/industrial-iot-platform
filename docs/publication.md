@@ -37,6 +37,14 @@ LWT visibility **265 ms**, aggregation min/mean/max was persisted and historical
 counts were unchanged across restart. These are observed values from that run,
 not guaranteed deadlines. Final release validation is recorded separately.
 
+A documentation follow-up records an operational incident found while restoring
+the older local deployment after a successful real clean-clone E2E: its gateway
+state file was empty. The original was preserved and runtime state explicitly
+reinitialized; a fixed historical Influx window was verified unchanged. This is
+not recovery of the lost runtime counters/outbox and does not prove backup
+restoration or power-loss safety. See the [runbook](runbook.md#truncated-gateway-state)
+and the release's recovery evidence asset for the actual observation.
+
 ## Corrections exposed by real CI
 
 - Python 3.12/Linux rejected the original Python 3.9/macOS lockfile: virtualenv's

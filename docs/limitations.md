@@ -13,6 +13,13 @@
   at-least-once at MQTT, not end-to-end exactly-once storage.
 - MQTT ACK may precede durable persistence; Node-RED crash/power loss can lose
   readings. Local outbox is capped at 50,000 points and is not an OT historian.
+- A truncated/empty gateway state file prevents startup and is not silently
+  reset. An empty file was observed while restoring an older local deployment
+  on 2026-12-05; its cause was not established. It was preserved under a dated
+  name and runtime state was explicitly reinitialized, while the historical
+  Influx count was verified unchanged. This cannot recover old counters/outbox
+  and is not a backup-restore or power-loss durability validation. See the
+  [recovery procedure](runbook.md#truncated-gateway-state).
 - Alarm freshness and alerts depend on the host, broker and Node-RED running.
   Grafana NoData can flag loss of gateway heartbeat but does not replace an
   independent external host monitor.
