@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-02T23:21:41.025Z",
+  "tool": "playwright 1.58.2 / Chromium",
+  "source": "local Compose stack",
+  "scenarios": {
+    "machine-01": "overheat",
+    "machine-02": "high-vibration",
+    "machine-03": "disconnect"
+  },
+  "browser_errors": [],
+  "notifications_received_during_capture": 3
+}
