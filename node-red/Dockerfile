@@ -1,4 +1,4 @@
-FROM nodered/node-red:4.1.0-22@sha256:67379336a26c5da5662415816161c3fe3fb0e75259b8da08712caef2bbdb4645
+FROM nodered/node-red:5.0.10-24@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d
 USER root
 COPY node-red/package*.json /opt/iiot/node-red/
 WORKDIR /opt/iiot/node-red
