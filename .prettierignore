@@ -1,0 +1,7 @@
+package-lock.json
+.local
+.venv
+.pio
+firmware
+LICENSE
+*.csv
