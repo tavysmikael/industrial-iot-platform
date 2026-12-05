@@ -1,0 +1,19 @@
+{
+  "name": "node-red-contrib-industrial-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "keywords": [
+    "node-red"
+  ],
+  "node-red": {
+    "nodes": {
+      "industrial": "nodes/industrial.cjs"
+    }
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "mqtt": "5.17.0",
+    "bcryptjs": "3.0.2"
+  }
+}
