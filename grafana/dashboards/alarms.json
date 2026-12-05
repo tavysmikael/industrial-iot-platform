@@ -1,0 +1,227 @@
+{
+  "uid": "iiot-alarms",
+  "title": "Alarms and Events",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "tags": ["iiot", "synthetic"],
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Temperature alarm state",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"temperature\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "NORMAL",
+                  "color": "green"
+                },
+                "1": {
+                  "text": "WARNING",
+                  "color": "yellow"
+                },
+                "2": {
+                  "text": "CRITICAL",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Vibration alarm state",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"vibration\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "NORMAL",
+                  "color": "green"
+                },
+                "1": {
+                  "text": "WARNING",
+                  "color": "yellow"
+                },
+                "2": {
+                  "text": "CRITICAL",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Lifecycle and sequence events",
+      "type": "table",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"events\") |> pivot(rowKey: [\"_time\", \"device_id\"], columnKey: [\"_field\"], valueColumn: \"_value\") |> group() |> sort(columns: [\"_time\"], desc: true) |> keep(columns: [\"_time\", \"device_id\", \"type\", \"metric\", \"severity\", \"previous\", \"reason\", \"missing\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Plant Overview",
+      "type": "link",
+      "url": "/d/iiot-plant",
+      "keepTime": true
+    },
+    {
+      "title": "Machine Detail",
+      "type": "link",
+      "url": "/d/iiot-machine",
+      "keepTime": true
+    },
+    {
+      "title": "Alarms and Events",
+      "type": "link",
+      "url": "/d/iiot-alarms",
+      "keepTime": true
+    },
+    {
+      "title": "Communication",
+      "type": "link",
+      "url": "/d/iiot-communication",
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": []
+  }
+}

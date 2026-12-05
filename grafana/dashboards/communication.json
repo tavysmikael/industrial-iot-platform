@@ -1,0 +1,271 @@
+{
+  "uid": "iiot-communication",
+  "title": "Communication",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "tags": ["iiot", "synthetic"],
+  "timezone": "utc",
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Offline state",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"communication\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 2
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "ONLINE",
+                  "color": "green"
+                },
+                "1": {
+                  "text": "WARNING",
+                  "color": "yellow"
+                },
+                "2": {
+                  "text": "OFFLINE",
+                  "color": "red"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Time since valid telemetry",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"age_s\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "displayName": "${__field.labels.device_id}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Sequence gaps",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"gaps\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Duplicates",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"duplicates\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Device restarts",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influx"
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"raw\") |> range(start: -30s) |> filter(fn: (r) => r._measurement == \"alarm_state\" and r._field == \"restarts\" and r.device_id != \"e2e-01\") |> last()"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "displayName": "${__field.labels.device_id}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none",
+        "colorMode": "value",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 16,
+          "valueSize": 28
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Plant Overview",
+      "type": "link",
+      "url": "/d/iiot-plant",
+      "keepTime": true
+    },
+    {
+      "title": "Machine Detail",
+      "type": "link",
+      "url": "/d/iiot-machine",
+      "keepTime": true
+    },
+    {
+      "title": "Alarms and Events",
+      "type": "link",
+      "url": "/d/iiot-alarms",
+      "keepTime": true
+    },
+    {
+      "title": "Communication",
+      "type": "link",
+      "url": "/d/iiot-communication",
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": []
+  }
+}
