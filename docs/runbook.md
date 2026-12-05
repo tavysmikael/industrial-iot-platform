@@ -104,6 +104,38 @@ separately from public source. A backup is not proven until a restore is tested.
 | Credential changes do not apply              | Persistent users are not rotated by editing `.env`; follow security rotation procedure                |
 | Reboot not recognized                        | Check newer NTP timestamp and decreasing uptime; v1 cannot disambiguate every short reboot            |
 
+## Truncated gateway state
+
+On 2026-12-05, the published clean clone and its E2E passed, but restoring the
+older local deployment exposed a zero-byte `/data/iiot-state.json`. Node-RED
+refused to construct the gateway (`Unexpected end of JSON input`), so health
+returned 404 and dependent services stayed stopped. The cause was not proven.
+
+Preserve the file and check a validated backup before deciding how to recover.
+Never automatically discard an invalid nonempty file. A fresh runtime state
+cannot recover prior pending outbox entries, counters or alarm state. InfluxDB
+history is separate and must be checked independently.
+
+For the observed empty-file case, an operator explicitly preserved the original
+under a timestamped filename and allowed fresh retained status/telemetry to
+repopulate runtime state. The old UTC December 2 telemetry count was compared
+before and after and remained identical. No volumes or historical readings were
+deleted, and no backup restoration is claimed.
+
+Only when deliberately accepting that loss of runtime state, the guarded
+empty-file operation can be performed with the gateway stopped:
+
+```sh
+docker compose stop simulator node-red
+docker compose run --rm --no-deps --entrypoint node node-red -e 'const fs=require("node:fs"); const p="/data/iiot-state.json"; if(fs.statSync(p).size!==0) throw Error("Refusing a nonempty file"); fs.renameSync(p,"/data/iiot-state.empty-"+Date.now()+".json");'
+docker compose up -d --wait
+```
+
+Keep the dated file for investigation and validate history, health, alarms and
+communication afterward. The current state/outbox implementation uses atomic
+rename without a power-loss-safe fsync transaction; production needs stronger
+durability and tested restore procedures, not routine state resets.
+
 ## Wokwi
 
 Build with `pio run -d firmware`; open the firmware folder with Wokwi support.
