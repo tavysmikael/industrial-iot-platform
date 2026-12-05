@@ -1,0 +1,43 @@
+{
+  "e2e": {
+    "started_at": "2026-12-02T23:15:28.685Z",
+    "checks": {
+      "mqtt_to_influx": "passed",
+      "temperature_and_vibration_open": "passed",
+      "temperature_and_vibration_close": "passed",
+      "watchdog_latency_ms": 10565,
+      "communication_recovery": "passed",
+      "quarantine": "passed",
+      "lwt_latency_ms": 272,
+      "node_red_health": "passed after invalid message"
+    },
+    "finished_at": "2026-12-02T23:15:49.910Z"
+  },
+  "integration": {
+    "started_at": "2026-12-02T23:15:49.998Z",
+    "checks": {
+      "retention_configuration": "30d raw / 365d aggregate",
+      "scoped_tokens": "write token cannot read; read token cannot write",
+      "grafana_provisioning": "four dashboards, healthy Flux datasource, three state-based alert rules",
+      "anonymous_mqtt": "rejected",
+      "mqtt_acl": "cross-device publish rejected",
+      "flux_task": "manual execution succeeded",
+      "aggregates": "min/mean/max persisted",
+      "restart_persistence": "historical count unchanged across broker/gateway/database restart"
+    },
+    "finished_at": "2026-12-02T23:15:52.704Z"
+  },
+  "clean-start": {
+    "kind": "clean tracked-source snapshot, not a remote clone",
+    "started_at": "2026-12-02T23:10:55.615Z",
+    "start_to_e2e_pass_ms": 55939,
+    "isolation": "fresh env and fresh named volumes; prior deployment stopped, data preserved",
+    "finished_at": "2026-12-02T23:11:52.117Z"
+  },
+  "public-bridge": {
+    "checked_at": "2026-12-02T23:15:25.377Z",
+    "source": "host MQTT client, not a Wokwi simulation",
+    "path": "public test.mosquitto.org → inbound bridge → local authenticated broker → Node-RED → InfluxDB",
+    "passed": true
+  }
+}
