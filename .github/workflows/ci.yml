@@ -51,6 +51,25 @@ jobs:
       - run: pio run -d firmware
       - run: pio pkg install --global --tool platformio/tool-cppcheck@1.21100.230717
       - run: pio check -d firmware --fail-on-defect high
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: "24.20.0", cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: node scripts/bootstrap.mjs
+      - run: docker compose up -d --build --wait --wait-timeout 240
+      - run: node tests/e2e.mjs
+      - name: Allow a full UTC aggregation minute
+        run: node -e 'setTimeout(() => {}, 75000)'
+      - run: node tests/integration.mjs --restart
+      - if: failure()
+        run: docker compose ps -a
+      - if: always()
+        run: docker compose down
   secrets:
     runs-on: ubuntu-24.04
     steps:
