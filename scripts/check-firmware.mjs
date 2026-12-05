@@ -5,7 +5,7 @@ const pio = existsSync(".venv/bin/pio") ? ".venv/bin/pio" : "pio";
 const version =
   process.platform === "darwin" && process.arch === "arm64"
     ? "1.21100.241030"
-    : "1.21100.0";
+    : "1.21100.230717";
 const options = {
   stdio: "inherit",
   env: { ...process.env, PLATFORMIO_CORE_DIR: resolve(".local/platformio") },
