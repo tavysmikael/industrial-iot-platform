@@ -1,0 +1,29 @@
+user node-red
+topic read factory/v1/+/+/+/telemetry
+topic read factory/v1/+/+/+/status
+topic write factory/quarantine
+
+user simulator
+topic write factory/v1/demo/line1/machine-01/telemetry
+topic write factory/v1/demo/line1/machine-01/status
+topic write factory/v1/demo/line1/machine-02/telemetry
+topic write factory/v1/demo/line1/machine-02/status
+topic write factory/v1/demo/line1/machine-03/telemetry
+topic write factory/v1/demo/line1/machine-03/status
+
+user firmware
+topic write factory/v1/demo/line1/esp32-01/telemetry
+topic write factory/v1/demo/line1/esp32-01/status
+
+user test
+topic write factory/v1/demo/line1/e2e-01/telemetry
+topic write factory/v1/demo/line1/e2e-01/status
+topic read factory/quarantine
+topic read factory/v1/demo/line1/e2e-01/status
+
+user bridge
+topic write factory/v1/demo/line1/esp32-01/telemetry
+topic write factory/v1/demo/line1/esp32-01/status
+
+user health
+topic read $SYS/broker/uptime
