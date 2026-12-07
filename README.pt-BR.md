@@ -2,8 +2,7 @@
 
 [English](README.md) · [Runbook](docs/runbook.md) · [Evidências da publicação](docs/publication.md) · [Material de estudo](docs/estudo/README.md)
 
-Laboratório reproduzível de monitoramento industrial para o portfólio de um
-estudante de Engenharia da Computação com formatura em 2027. Três máquinas
+Laboratório reproduzível de monitoramento industrial para o portfólio. Três máquinas
 sintéticas publicam temperatura e RMS da aceleração dinâmica em uma stack local
 com MQTT autenticado. Os cenários demonstram alarmes, histerese, perda de
 comunicação e recuperação sem hardware nem assinatura de nuvem.
