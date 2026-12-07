@@ -2,8 +2,7 @@
 
 [Português](README.pt-BR.md) · [Runbook](docs/runbook.md) · [Publication evidence](docs/publication.md) · [Study guide (PT-BR)](docs/estudo/README.md)
 
-A reproducible industrial monitoring **portfolio lab** for a Computer Engineering
-student graduating in 2027. Three synthetic machines stream temperature and
+A reproducible industrial monitoring **portfolio lab**. Three synthetic machines stream temperature and
 dynamic acceleration RMS to a local, authenticated MQTT pipeline. Operators can
 demonstrate alarms, hysteresis, loss of communication and recovery without
 buying hardware or a cloud subscription.
