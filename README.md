@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # Industrial IoT Platform
@@ -102,27 +101,27 @@ This platform is intended for:
 
 ## Key Features
 
-| Feature | Description |
-| --- | --- |
-| Industrial simulation | Three synthetic machines generating operational telemetry. |
-| Embedded firmware | ESP32 implementation targeting temperature and acceleration sensors. |
-| Telemetry streaming | Periodic temperature and dynamic acceleration RMS measurements. |
-| MQTT communication | Authenticated message transport using MQTT QoS 1. |
-| Access control | Broker authentication and topic-level access control lists. |
-| Data validation | Published JSON Schema and MQTT communication contract. |
-| Alarm management | Stateful alarm processing with hysteresis and consecutive-sample validation. |
-| Communication monitoring | Last Will and Testament and independent telemetry watchdog. |
-| Failure simulation | Overheating, high vibration, disconnection, silent devices, and invalid messages. |
-| Recovery monitoring | Demonstration of equipment and communication recovery. |
-| Persistent outbox | Persistent buffering for telemetry awaiting database delivery. |
-| Time-series storage | InfluxDB-based telemetry persistence and retention. |
-| Data aggregation | One-minute minimum, mean, and maximum measurements. |
-| Operational dashboards | Four provisioned Grafana dashboards. |
-| Notifications | Local webhook for demonstrating alarm state notifications. |
-| Reproducible infrastructure | Containerized services orchestrated through Docker Compose. |
-| Automated verification | Unit, integration, firmware, and end-to-end verification workflows. |
-| Local-first operation | No mandatory physical hardware or cloud subscription. |
-| Technical documentation | Runbooks, architectural decisions, security guidance, and validation evidence. |
+| Feature                     | Description                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| Industrial simulation       | Three synthetic machines generating operational telemetry.                        |
+| Embedded firmware           | ESP32 implementation targeting temperature and acceleration sensors.              |
+| Telemetry streaming         | Periodic temperature and dynamic acceleration RMS measurements.                   |
+| MQTT communication          | Authenticated message transport using MQTT QoS 1.                                 |
+| Access control              | Broker authentication and topic-level access control lists.                       |
+| Data validation             | Published JSON Schema and MQTT communication contract.                            |
+| Alarm management            | Stateful alarm processing with hysteresis and consecutive-sample validation.      |
+| Communication monitoring    | Last Will and Testament and independent telemetry watchdog.                       |
+| Failure simulation          | Overheating, high vibration, disconnection, silent devices, and invalid messages. |
+| Recovery monitoring         | Demonstration of equipment and communication recovery.                            |
+| Persistent outbox           | Persistent buffering for telemetry awaiting database delivery.                    |
+| Time-series storage         | InfluxDB-based telemetry persistence and retention.                               |
+| Data aggregation            | One-minute minimum, mean, and maximum measurements.                               |
+| Operational dashboards      | Four provisioned Grafana dashboards.                                              |
+| Notifications               | Local webhook for demonstrating alarm state notifications.                        |
+| Reproducible infrastructure | Containerized services orchestrated through Docker Compose.                       |
+| Automated verification      | Unit, integration, firmware, and end-to-end verification workflows.               |
+| Local-first operation       | No mandatory physical hardware or cloud subscription.                             |
+| Technical documentation     | Runbooks, architectural decisions, security guidance, and validation evidence.    |
 
 ---
 
@@ -172,10 +171,10 @@ Displays alarm openings, severity changes, closures, and current alarm state.
 
 ### Additional Dashboards
 
-| Communication | Machine Detail |
-| --- | --- |
+| Communication                                                                                        | Machine Detail                                                                            |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | [![Communication Dashboard](docs/screenshots/communication.png)](docs/screenshots/communication.png) | [![Machine Detail Dashboard](docs/screenshots/machine.png)](docs/screenshots/machine.png) |
-| Communication availability, watchdog events, and recovery. | Device-specific operational telemetry. |
+| Communication availability, watchdog events, and recovery.                                           | Device-specific operational telemetry.                                                    |
 
 See [Publication Evidence](docs/publication.md) for additional information about the published visual evidence.
 
@@ -223,16 +222,16 @@ flowchart LR
 
 ### Architectural Layers
 
-| Layer | Component | Responsibility |
-| --- | --- | --- |
-| Edge | ESP32 | Embedded sensor acquisition and telemetry publication. |
-| Simulation | Python | Synthetic machine behavior and failure scenarios. |
-| Communication | Mosquitto | Authenticated MQTT message transport. |
-| Processing | Node-RED | Validation, sequence handling, alarms, and communication monitoring. |
-| Persistence | InfluxDB | Time-series storage, retention, and aggregation. |
-| Visualization | Grafana | Operational dashboards and alarm state visualization. |
-| Notification | Local webhook | Demonstration of state notifications. |
-| Infrastructure | Docker Compose | Local service orchestration and reproducibility. |
+| Layer          | Component      | Responsibility                                                       |
+| -------------- | -------------- | -------------------------------------------------------------------- |
+| Edge           | ESP32          | Embedded sensor acquisition and telemetry publication.               |
+| Simulation     | Python         | Synthetic machine behavior and failure scenarios.                    |
+| Communication  | Mosquitto      | Authenticated MQTT message transport.                                |
+| Processing     | Node-RED       | Validation, sequence handling, alarms, and communication monitoring. |
+| Persistence    | InfluxDB       | Time-series storage, retention, and aggregation.                     |
+| Visualization  | Grafana        | Operational dashboards and alarm state visualization.                |
+| Notification   | Local webhook  | Demonstration of state notifications.                                |
+| Infrastructure | Docker Compose | Local service orchestration and reproducibility.                     |
 
 ### Separation of Responsibilities
 
@@ -277,27 +276,27 @@ flowchart TD
 
 ### Core Technologies
 
-| Category | Technology | Purpose |
-| --- | --- | --- |
-| Embedded systems | ESP32 / Arduino C++ | Embedded telemetry acquisition. |
-| Temperature sensing | DS18B20 | Temperature measurements. |
-| Acceleration sensing | MPU6050 | Dynamic acceleration measurements. |
-| Simulation | Python | Synthetic industrial equipment. |
-| Messaging protocol | MQTT | Lightweight telemetry communication. |
-| Message broker | Eclipse Mosquitto | Authenticated message routing. |
-| Event processing | Node-RED | Validation and stateful processing. |
-| Time-series database | InfluxDB OSS 2.10.1 | Telemetry persistence and aggregation. |
-| Visualization | Grafana | Operational monitoring dashboards. |
-| Data contracts | JSON Schema | Structured telemetry validation. |
-| Infrastructure | Docker | Containerized execution. |
-| Orchestration | Docker Compose | Multi-service local infrastructure. |
-| Firmware toolchain | PlatformIO | Embedded development and compilation. |
-| Hardware simulation | Wokwi | Optional ESP32 experimentation. |
-| Automation | Node.js | Bootstrap and verification scripts. |
-| Continuous integration | GitHub Actions | Automated verification workflows. |
-| Dependency monitoring | Dependabot | Dependency update monitoring. |
-| Version control | Git | Source code versioning. |
-| Architecture documentation | Mermaid | Architecture and process diagrams. |
+| Category                   | Technology          | Purpose                                |
+| -------------------------- | ------------------- | -------------------------------------- |
+| Embedded systems           | ESP32 / Arduino C++ | Embedded telemetry acquisition.        |
+| Temperature sensing        | DS18B20             | Temperature measurements.              |
+| Acceleration sensing       | MPU6050             | Dynamic acceleration measurements.     |
+| Simulation                 | Python              | Synthetic industrial equipment.        |
+| Messaging protocol         | MQTT                | Lightweight telemetry communication.   |
+| Message broker             | Eclipse Mosquitto   | Authenticated message routing.         |
+| Event processing           | Node-RED            | Validation and stateful processing.    |
+| Time-series database       | InfluxDB OSS 2.10.1 | Telemetry persistence and aggregation. |
+| Visualization              | Grafana             | Operational monitoring dashboards.     |
+| Data contracts             | JSON Schema         | Structured telemetry validation.       |
+| Infrastructure             | Docker              | Containerized execution.               |
+| Orchestration              | Docker Compose      | Multi-service local infrastructure.    |
+| Firmware toolchain         | PlatformIO          | Embedded development and compilation.  |
+| Hardware simulation        | Wokwi               | Optional ESP32 experimentation.        |
+| Automation                 | Node.js             | Bootstrap and verification scripts.    |
+| Continuous integration     | GitHub Actions      | Automated verification workflows.      |
+| Dependency monitoring      | Dependabot          | Dependency update monitoring.          |
+| Version control            | Git                 | Source code versioning.                |
+| Architecture documentation | Mermaid             | Architecture and process diagrams.     |
 
 ---
 
@@ -305,28 +304,28 @@ flowchart TD
 
 The following values describe the documented laboratory configuration. They are not measured performance guarantees.
 
-| Parameter | Configuration |
-| --- | --- |
-| Simulated machines | 3 |
-| Telemetry interval | 2 seconds |
-| Nominal simulator publication rate | 1.5 telemetry messages/second |
-| Communication protocol | MQTT |
-| MQTT Quality of Service | QoS 1 |
-| Consecutive samples for metric transitions | 3 |
-| Communication watchdog | 10 seconds |
-| Raw telemetry retention | 30 days |
-| Aggregated telemetry retention | 365 days |
-| Aggregation interval | 1 minute |
-| Aggregation functions | Minimum, mean, maximum |
-| Operational dashboards | 4 |
-| Acceleration RMS unit | g |
-| Database | InfluxDB OSS 2.10.1 |
-| Infrastructure | Docker Compose |
-| Deployment model | Local laboratory |
-| Physical hardware | Optional |
-| Mandatory cloud services | None |
-| Recommended free RAM | 4 GB |
-| Recommended free disk space | 8 GB |
+| Parameter                                  | Configuration                 |
+| ------------------------------------------ | ----------------------------- |
+| Simulated machines                         | 3                             |
+| Telemetry interval                         | 2 seconds                     |
+| Nominal simulator publication rate         | 1.5 telemetry messages/second |
+| Communication protocol                     | MQTT                          |
+| MQTT Quality of Service                    | QoS 1                         |
+| Consecutive samples for metric transitions | 3                             |
+| Communication watchdog                     | 10 seconds                    |
+| Raw telemetry retention                    | 30 days                       |
+| Aggregated telemetry retention             | 365 days                      |
+| Aggregation interval                       | 1 minute                      |
+| Aggregation functions                      | Minimum, mean, maximum        |
+| Operational dashboards                     | 4                             |
+| Acceleration RMS unit                      | g                             |
+| Database                                   | InfluxDB OSS 2.10.1           |
+| Infrastructure                             | Docker Compose                |
+| Deployment model                           | Local laboratory              |
+| Physical hardware                          | Optional                      |
+| Mandatory cloud services                   | None                          |
+| Recommended free RAM                       | 4 GB                          |
+| Recommended free disk space                | 8 GB                          |
 
 The nominal publication rate is derived from the configured number of machines and telemetry interval. It does not represent measured throughput or maximum system capacity.
 
@@ -411,9 +410,9 @@ Open:
 
 Authenticate using:
 
-| Field | Value |
-| --- | --- |
-| Username | `admin` |
+| Field    | Value                                                  |
+| -------- | ------------------------------------------------------ |
+| Username | `admin`                                                |
 | Password | `GRAFANA_ADMIN_PASSWORD` from your private `.env` file |
 
 Navigate to:
@@ -430,12 +429,12 @@ Synthetic telemetry arrives every two seconds after successful startup.
 
 All exposed ports bind to localhost.
 
-| Endpoint | Service | Purpose |
-| --- | --- | --- |
-| `127.0.0.1:1883` | Mosquitto | Authenticated MQTT communication. |
-| `127.0.0.1:1880` | Node-RED | Authenticated, read-only editor and health endpoint. |
-| `127.0.0.1:8086` | InfluxDB | Database operator API and interface. |
-| `127.0.0.1:3000` | Grafana | Authenticated monitoring dashboards. |
+| Endpoint         | Service   | Purpose                                              |
+| ---------------- | --------- | ---------------------------------------------------- |
+| `127.0.0.1:1883` | Mosquitto | Authenticated MQTT communication.                    |
+| `127.0.0.1:1880` | Node-RED  | Authenticated, read-only editor and health endpoint. |
+| `127.0.0.1:8086` | InfluxDB  | Database operator API and interface.                 |
+| `127.0.0.1:3000` | Grafana   | Authenticated monitoring dashboards.                 |
 
 ### Inspect Service Logs
 
@@ -469,14 +468,14 @@ These scenarios allow operators to explore alarm behavior without physical indus
 
 ### Available Scenarios
 
-| Scenario | Behavior | Demonstration Objective |
-| --- | --- | --- |
-| `normal` | Normal synthetic operation. | Baseline telemetry and recovery. |
-| `overheat` | Elevated synthetic temperature. | Temperature alarm transitions. |
-| `high-vibration` | Elevated synthetic acceleration RMS. | Acceleration alarm transitions. |
-| `disconnect` | Simulated device disconnection. | Communication loss detection. |
-| `silent` | MQTT remains connected while telemetry stops. | Independent watchdog detection. |
-| `invalid` | Invalid telemetry generation. | Schema validation and rejection. |
+| Scenario         | Behavior                                      | Demonstration Objective          |
+| ---------------- | --------------------------------------------- | -------------------------------- |
+| `normal`         | Normal synthetic operation.                   | Baseline telemetry and recovery. |
+| `overheat`       | Elevated synthetic temperature.               | Temperature alarm transitions.   |
+| `high-vibration` | Elevated synthetic acceleration RMS.          | Acceleration alarm transitions.  |
+| `disconnect`     | Simulated device disconnection.               | Communication loss detection.    |
+| `silent`         | MQTT remains connected while telemetry stops. | Independent watchdog detection.  |
+| `invalid`        | Invalid telemetry generation.                 | Schema validation and rejection. |
 
 ### Temperature Alarm
 
@@ -554,10 +553,10 @@ InfluxDB provides time-series persistence for the industrial telemetry pipeline.
 
 The laboratory distinguishes raw measurements from aggregated historical measurements.
 
-| Data Category | Resolution | Retention |
-| --- | --- | --- |
-| Raw telemetry | Incoming sample resolution | 30 days |
-| Aggregated telemetry | 1 minute | 365 days |
+| Data Category        | Resolution                 | Retention |
+| -------------------- | -------------------------- | --------- |
+| Raw telemetry        | Incoming sample resolution | 30 days   |
+| Aggregated telemetry | 1 minute                   | 365 days  |
 
 The aggregation strategy preserves:
 
@@ -608,11 +607,11 @@ The laboratory uses demonstrative alarm limits and consecutive-sample validation
 
 The platform uses complementary communication monitoring mechanisms:
 
-| Mechanism | Purpose |
-| --- | --- |
-| MQTT Last Will and Testament | Detect relevant unexpected MQTT connection losses. |
-| Telemetry watchdog | Detect missing telemetry independently of connection status. |
-| Recovery monitoring | Demonstrate the return of communication and operational data. |
+| Mechanism                    | Purpose                                                       |
+| ---------------------------- | ------------------------------------------------------------- |
+| MQTT Last Will and Testament | Detect relevant unexpected MQTT connection losses.            |
+| Telemetry watchdog           | Detect missing telemetry independently of connection status.  |
+| Recovery monitoring          | Demonstrate the return of communication and operational data. |
 
 ### Alarm Ownership
 
@@ -631,12 +630,12 @@ The optional [PlatformIO firmware project](firmware/platformio.ini) targets ESP3
 
 ### Target Hardware
 
-| Component | Responsibility |
-| --- | --- |
-| ESP32 | Embedded processing and network communication. |
-| DS18B20 | Temperature acquisition. |
-| MPU6050 | Acceleration acquisition. |
-| Status LED | Local status indication. |
+| Component  | Responsibility                                 |
+| ---------- | ---------------------------------------------- |
+| ESP32      | Embedded processing and network communication. |
+| DS18B20    | Temperature acquisition.                       |
+| MPU6050    | Acceleration acquisition.                      |
+| Status LED | Local status indication.                       |
 
 ### Firmware Characteristics
 
@@ -734,16 +733,16 @@ industrial-iot-platform/
 
 ### Directory Responsibilities
 
-| Path | Responsibility |
-| --- | --- |
-| `contracts/` | Shared communication and telemetry validation contracts. |
-| `firmware/` | Embedded firmware project and build configuration. |
-| `scripts/` | Environment initialization and automation scripts. |
-| `tests/` | Integration and end-to-end verification. |
-| `docs/` | Technical and operational documentation. |
-| `docs/adr/` | Architecture Decision Records. |
-| `docs/estudo/` | Portuguese educational study material. |
-| `docs/screenshots/` | Visual evidence captured from the running laboratory. |
+| Path                | Responsibility                                           |
+| ------------------- | -------------------------------------------------------- |
+| `contracts/`        | Shared communication and telemetry validation contracts. |
+| `firmware/`         | Embedded firmware project and build configuration.       |
+| `scripts/`          | Environment initialization and automation scripts.       |
+| `tests/`            | Integration and end-to-end verification.                 |
+| `docs/`             | Technical and operational documentation.                 |
+| `docs/adr/`         | Architecture Decision Records.                           |
+| `docs/estudo/`      | Portuguese educational study material.                   |
+| `docs/screenshots/` | Visual evidence captured from the running laboratory.    |
 
 ---
 
@@ -753,20 +752,20 @@ The project applies security-oriented engineering practices appropriate to its l
 
 ### Security Controls
 
-| Control | Purpose |
-| --- | --- |
-| MQTT authentication | Restrict broker access to authenticated clients. |
-| MQTT ACLs | Restrict access to authorized MQTT topics. |
-| Localhost port binding | Reduce unintended network exposure. |
-| Scoped database write token | Limit ingestion component database permissions. |
-| Scoped database read token | Limit visualization component database permissions. |
-| Private environment configuration | Keep local credentials outside published source code. |
-| Authenticated Node-RED editor | Restrict editor access. |
-| Read-only Node-RED editor | Reduce unintended editor modifications. |
-| Grafana authentication | Restrict dashboard access. |
-| Read-only CI permissions | Limit workflow permissions. |
-| Secret-history verification | Detect potential credential exposure in repository history. |
-| Dependency monitoring | Support dependency maintenance through Dependabot. |
+| Control                           | Purpose                                                     |
+| --------------------------------- | ----------------------------------------------------------- |
+| MQTT authentication               | Restrict broker access to authenticated clients.            |
+| MQTT ACLs                         | Restrict access to authorized MQTT topics.                  |
+| Localhost port binding            | Reduce unintended network exposure.                         |
+| Scoped database write token       | Limit ingestion component database permissions.             |
+| Scoped database read token        | Limit visualization component database permissions.         |
+| Private environment configuration | Keep local credentials outside published source code.       |
+| Authenticated Node-RED editor     | Restrict editor access.                                     |
+| Read-only Node-RED editor         | Reduce unintended editor modifications.                     |
+| Grafana authentication            | Restrict dashboard access.                                  |
+| Read-only CI permissions          | Limit workflow permissions.                                 |
+| Secret-history verification       | Detect potential credential exposure in repository history. |
+| Dependency monitoring             | Support dependency maintenance through Dependabot.          |
 
 ### Security Principles
 
@@ -801,18 +800,18 @@ Do not publish credentials, sensitive configuration, or exploitable security det
 
 The laboratory explores reliability mechanisms commonly relevant to distributed telemetry systems.
 
-| Mechanism | Engineering Purpose |
-| --- | --- |
-| MQTT QoS 1 | At-least-once delivery at the MQTT protocol level. |
-| Sequence handling | Support telemetry ordering and consistency checks. |
-| Persistent outbox | Buffer telemetry awaiting downstream persistence. |
-| Exponential backoff | Reduce aggressive reconnection attempts. |
-| Watchdog | Detect missing telemetry. |
-| Last Will and Testament | Support unexpected connection loss detection. |
-| Hysteresis | Reduce unstable alarm transitions. |
+| Mechanism                     | Engineering Purpose                                 |
+| ----------------------------- | --------------------------------------------------- |
+| MQTT QoS 1                    | At-least-once delivery at the MQTT protocol level.  |
+| Sequence handling             | Support telemetry ordering and consistency checks.  |
+| Persistent outbox             | Buffer telemetry awaiting downstream persistence.   |
+| Exponential backoff           | Reduce aggressive reconnection attempts.            |
+| Watchdog                      | Detect missing telemetry.                           |
+| Last Will and Testament       | Support unexpected connection loss detection.       |
+| Hysteresis                    | Reduce unstable alarm transitions.                  |
 | Consecutive-sample validation | Reduce transitions caused by isolated measurements. |
-| Data retention | Manage the telemetry storage lifecycle. |
-| Health endpoint | Provide an operational service health check. |
+| Data retention                | Manage the telemetry storage lifecycle.             |
+| Health endpoint               | Provide an operational service health check.        |
 
 ### Delivery Semantics
 
@@ -844,12 +843,12 @@ The platform provides operational visibility through Grafana dashboards, telemet
 
 ### Available Dashboards
 
-| Dashboard | Responsibility |
-| --- | --- |
-| Plant Overview | Consolidated equipment and telemetry visibility. |
-| Alarms and Events | Alarm lifecycle and current state. |
-| Communication | Communication loss, watchdog events, and recovery. |
-| Machine Detail | Device-specific telemetry analysis. |
+| Dashboard         | Responsibility                                     |
+| ----------------- | -------------------------------------------------- |
+| Plant Overview    | Consolidated equipment and telemetry visibility.   |
+| Alarms and Events | Alarm lifecycle and current state.                 |
+| Communication     | Communication loss, watchdog events, and recovery. |
+| Machine Detail    | Device-specific telemetry analysis.                |
 
 ### Operational Inspection
 
@@ -917,16 +916,16 @@ Run it only in an appropriate development or testing environment.
 
 ### Verification Strategy
 
-| Verification Category | Objective |
-| --- | --- |
-| Unit testing | Verify isolated software behavior. |
-| Contract validation | Verify telemetry structure and validation rules. |
-| Integration testing | Evaluate interactions between system components. |
-| End-to-end testing | Evaluate behavior across the complete telemetry pipeline. |
-| Firmware compilation | Verify embedded firmware build compatibility. |
-| Restart verification | Evaluate behavior during documented service restart scenarios. |
-| Linting and formatting | Maintain source code consistency. |
-| Secret-history verification | Identify potential credential exposure. |
+| Verification Category       | Objective                                                      |
+| --------------------------- | -------------------------------------------------------------- |
+| Unit testing                | Verify isolated software behavior.                             |
+| Contract validation         | Verify telemetry structure and validation rules.               |
+| Integration testing         | Evaluate interactions between system components.               |
+| End-to-end testing          | Evaluate behavior across the complete telemetry pipeline.      |
+| Firmware compilation        | Verify embedded firmware build compatibility.                  |
+| Restart verification        | Evaluate behavior during documented service restart scenarios. |
+| Linting and formatting      | Maintain source code consistency.                              |
+| Secret-history verification | Identify potential credential exposure.                        |
 
 The [Operational Runbook](docs/runbook.md#tests) documents Python tests, linting, formatting, pre-commit procedures, and firmware compilation.
 
@@ -984,30 +983,30 @@ The current laboratory configuration establishes nominal operating parameters, b
 
 ### Configured Operating Parameters
 
-| Parameter | Value |
-| --- | --- |
-| Simulated devices | 3 |
-| Publication interval per device | 2 seconds |
-| Nominal publication rate | 1.5 messages/second |
-| Watchdog timeout | 10 seconds |
-| Aggregation interval | 1 minute |
+| Parameter                       | Value               |
+| ------------------------------- | ------------------- |
+| Simulated devices               | 3                   |
+| Publication interval per device | 2 seconds           |
+| Nominal publication rate        | 1.5 messages/second |
+| Watchdog timeout                | 10 seconds          |
+| Aggregation interval            | 1 minute            |
 
 ### Benchmarking Objectives
 
 The following measurements are proposed for future controlled performance validation.
 
-| Metric | Measurement Objective |
-| --- | --- |
-| End-to-end latency | Time from telemetry generation to database persistence. |
-| Dashboard visibility latency | Time from telemetry generation to dashboard availability. |
-| Throughput | Sustained telemetry processing capacity. |
-| CPU utilization | Processing resource consumption under controlled workloads. |
-| Memory utilization | Runtime memory consumption per service. |
-| Storage growth | Database growth under documented telemetry workloads. |
-| Recovery time | Time required to restore operation after controlled failures. |
-| Message loss | Difference between generated and successfully persisted telemetry. |
-| Duplicate processing | Behavior under repeated MQTT delivery. |
-| Outbox recovery | Delivery behavior after downstream database unavailability. |
+| Metric                       | Measurement Objective                                              |
+| ---------------------------- | ------------------------------------------------------------------ |
+| End-to-end latency           | Time from telemetry generation to database persistence.            |
+| Dashboard visibility latency | Time from telemetry generation to dashboard availability.          |
+| Throughput                   | Sustained telemetry processing capacity.                           |
+| CPU utilization              | Processing resource consumption under controlled workloads.        |
+| Memory utilization           | Runtime memory consumption per service.                            |
+| Storage growth               | Database growth under documented telemetry workloads.              |
+| Recovery time                | Time required to restore operation after controlled failures.      |
+| Message loss                 | Difference between generated and successfully persisted telemetry. |
+| Duplicate processing         | Behavior under repeated MQTT delivery.                             |
+| Outbox recovery              | Delivery behavior after downstream database unavailability.        |
 
 Future benchmark reports should document:
 
@@ -1030,23 +1029,23 @@ Architectural decisions are documented to explain important technology choices, 
 
 ### Design Principles
 
-| Principle | Architectural Application |
-| --- | --- |
-| Modularity | Separate simulation, communication, processing, storage, and visualization. |
-| Single responsibility | Assign explicit responsibilities to system components. |
-| Contract-based integration | Share telemetry contracts across producers and consumers. |
-| Local-first operation | Avoid mandatory external infrastructure. |
-| Reproducibility | Provide containerized execution and documented setup procedures. |
-| Least privilege | Restrict component access according to operational responsibilities. |
-| Evidence-based validation | Distinguish executed verification from planned work. |
-| Explicit limitations | Document the boundaries of technical and experimental claims. |
+| Principle                  | Architectural Application                                                   |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Modularity                 | Separate simulation, communication, processing, storage, and visualization. |
+| Single responsibility      | Assign explicit responsibilities to system components.                      |
+| Contract-based integration | Share telemetry contracts across producers and consumers.                   |
+| Local-first operation      | Avoid mandatory external infrastructure.                                    |
+| Reproducibility            | Provide containerized execution and documented setup procedures.            |
+| Least privilege            | Restrict component access according to operational responsibilities.        |
+| Evidence-based validation  | Distinguish executed verification from planned work.                        |
+| Explicit limitations       | Document the boundaries of technical and experimental claims.               |
 
 ### Architecture Decision Records
 
 Architecture Decision Records (ADRs) document significant technical decisions and their context.
 
-| ADR | Decision |
-| --- | --- |
+| ADR                                     | Decision                          |
+| --------------------------------------- | --------------------------------- |
 | [ADR-0001](docs/adr/0001-influxdb-2.md) | InfluxDB 2 architecture decision. |
 
 Additional architectural decisions should be documented as the platform evolves.
@@ -1144,22 +1143,22 @@ See the [Delivery Plan](docs/PLAN.md) for the maintained project plan.
 
 This project explores practical concepts across multiple engineering disciplines.
 
-| Discipline | Concepts |
-| --- | --- |
-| Computer Engineering | Hardware/software integration and distributed systems. |
-| Industrial Automation | Telemetry, alarm management, and operational monitoring. |
-| Industrial IoT | Device communication and edge-to-dashboard architecture. |
-| Embedded Systems | Sensor acquisition, firmware scheduling, and watchdogs. |
-| Instrumentation | Temperature, acceleration RMS, and measurement limitations. |
-| Computer Networks | MQTT, authenticated communication, and connectivity monitoring. |
-| Distributed Systems | Delivery semantics, failure handling, and state consistency. |
-| Data Engineering | Time-series storage, aggregation, and retention. |
-| Cybersecurity | Authentication, authorization, and least privilege. |
-| DevOps | Containers, reproducible environments, and continuous integration. |
-| Software Engineering | Modularity, communication contracts, and automated testing. |
-| Reliability Engineering | Failure detection, recovery, and operational verification. |
-| Systems Engineering | Architectural decisions, requirements, and component responsibilities. |
-| Technical Documentation | Runbooks, ADRs, limitations, and validation evidence. |
+| Discipline              | Concepts                                                               |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Computer Engineering    | Hardware/software integration and distributed systems.                 |
+| Industrial Automation   | Telemetry, alarm management, and operational monitoring.               |
+| Industrial IoT          | Device communication and edge-to-dashboard architecture.               |
+| Embedded Systems        | Sensor acquisition, firmware scheduling, and watchdogs.                |
+| Instrumentation         | Temperature, acceleration RMS, and measurement limitations.            |
+| Computer Networks       | MQTT, authenticated communication, and connectivity monitoring.        |
+| Distributed Systems     | Delivery semantics, failure handling, and state consistency.           |
+| Data Engineering        | Time-series storage, aggregation, and retention.                       |
+| Cybersecurity           | Authentication, authorization, and least privilege.                    |
+| DevOps                  | Containers, reproducible environments, and continuous integration.     |
+| Software Engineering    | Modularity, communication contracts, and automated testing.            |
+| Reliability Engineering | Failure detection, recovery, and operational verification.             |
+| Systems Engineering     | Architectural decisions, requirements, and component responsibilities. |
+| Technical Documentation | Runbooks, ADRs, limitations, and validation evidence.                  |
 
 The project is maintained as an educational engineering portfolio, emphasizing technical understanding, reproducibility, and transparent validation.
 
@@ -1169,22 +1168,22 @@ The project is maintained as an educational engineering portfolio, emphasizing t
 
 Additional documentation is available in the `docs/` directory.
 
-| Document | Description |
-| --- | --- |
-| [Operational Runbook](docs/runbook.md) | Setup, operations, troubleshooting, persistence, and testing. |
-| [MQTT Communication Contract](docs/mqtt-contract.md) | Telemetry communication interface. |
-| [Telemetry JSON Schema](contracts/telemetry.schema.json) | Structured telemetry validation contract. |
-| [Data Model](docs/data-model.md) | Time-series data structure and retention. |
-| [Security Guide](docs/security.md) | Credentials, access control, and TLS guidance. |
-| [Architecture Decision Record](docs/adr/0001-influxdb-2.md) | Documented database architecture decision. |
-| [Technical Evidence](docs/evidence.md) | Executed verification and acceptance status. |
-| [Publication Evidence](docs/publication.md) | Published project evidence and supporting information. |
-| [Known Limitations](docs/limitations.md) | Technical and experimental constraints. |
-| [Delivery Plan](docs/PLAN.md) | Project planning and delivery activities. |
-| [Study Guide — PT-BR](docs/estudo/README.md) | Educational material in Brazilian Portuguese. |
-| [Portuguese README](README.pt-BR.md) | Brazilian Portuguese project documentation. |
-| [Contributing Guide](CONTRIBUTING.md) | Contribution procedures. |
-| [Security Reporting](SECURITY.md) | Security vulnerability reporting procedures. |
+| Document                                                    | Description                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| [Operational Runbook](docs/runbook.md)                      | Setup, operations, troubleshooting, persistence, and testing. |
+| [MQTT Communication Contract](docs/mqtt-contract.md)        | Telemetry communication interface.                            |
+| [Telemetry JSON Schema](contracts/telemetry.schema.json)    | Structured telemetry validation contract.                     |
+| [Data Model](docs/data-model.md)                            | Time-series data structure and retention.                     |
+| [Security Guide](docs/security.md)                          | Credentials, access control, and TLS guidance.                |
+| [Architecture Decision Record](docs/adr/0001-influxdb-2.md) | Documented database architecture decision.                    |
+| [Technical Evidence](docs/evidence.md)                      | Executed verification and acceptance status.                  |
+| [Publication Evidence](docs/publication.md)                 | Published project evidence and supporting information.        |
+| [Known Limitations](docs/limitations.md)                    | Technical and experimental constraints.                       |
+| [Delivery Plan](docs/PLAN.md)                               | Project planning and delivery activities.                     |
+| [Study Guide — PT-BR](docs/estudo/README.md)                | Educational material in Brazilian Portuguese.                 |
+| [Portuguese README](README.pt-BR.md)                        | Brazilian Portuguese project documentation.                   |
+| [Contributing Guide](CONTRIBUTING.md)                       | Contribution procedures.                                      |
+| [Security Reporting](SECURITY.md)                           | Security vulnerability reporting procedures.                  |
 
 ---
 
@@ -1225,7 +1224,7 @@ Third-party dependencies and external tools remain subject to their respective l
 
 ### Industrial IoT Platform
 
-**Computer Engineering · Industrial IoT · Embedded Systems · Automation · Distributed Systems**
+Computer Engineering · Industrial IoT · Embedded Systems · Automation · Distributed Systems
 
 An educational engineering laboratory focused on reproducibility, reliability, security, and evidence-based validation.
 
