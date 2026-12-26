@@ -120,7 +120,7 @@ services:
       retries: 5
   grafana:
     <<: *common
-    image: grafana/grafana:12.3.0@sha256:70d9599b186ce287be0d2c5ba9a78acb2e86c1a68c9c41449454d0fc3eeb84e8
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
     entrypoint:
       [
         "/bin/sh",
